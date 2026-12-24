@@ -1,0 +1,4 @@
+[submodule "src/abb_ros2"]
+	path = src/abb_ros2
+	url = https://github.com/PickNikRobotics/abb_ros2.git
+	branch = humble

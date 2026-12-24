@@ -1,0 +1,29 @@
+Copyright (c) 2026 Inlader
+All rights reserved.
+
+This project was created by BoredAmi in the course of work for Inlader.
+
+The contents of this repository, including source code, RAPID programs,
+3D models, documentation, images and videos (the "Work"), are published for
+viewing and portfolio purposes only.
+
+Except with prior written permission from the copyright holder, you may not
+use, copy, modify, merge, publish, distribute, sublicense, sell, or create
+derivative works from the Work, in whole or in part, for any purpose,
+commercial or non-commercial.
+
+No licence is granted by implication or otherwise. Nothing here limits rights
+that cannot be excluded by law, or the rights to view and fork that GitHub's
+Terms of Service give to other GitHub users.
+
+Third-party components are not covered by this notice and remain under their
+own terms, including:
+  - src/abb_ros2 (git submodule, PickNikRobotics/abb_ros2, Apache License 2.0)
+  - the ABB EGM protocol definition (egm.proto) and code generated from it
+  - AprilTag marker images
+
+ABB, IRB 1200 and RobotStudio are trademarks of their respective owners.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE WORK OR ITS USE.

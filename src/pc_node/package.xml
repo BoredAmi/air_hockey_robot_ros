@@ -4,7 +4,7 @@
   <name>pc_node</name>  <version>0.0.0</version>
   <description>PC Perception Package for Air Hockey Robot</description>
   <maintainer email="ami@todo.todo">ami</maintainer>
-  <license>Apache-2.0</license>
+  <license>Proprietary</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

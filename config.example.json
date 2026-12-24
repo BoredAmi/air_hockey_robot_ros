@@ -1,0 +1,13 @@
+{
+    "PHYSICAL_TABLE_WIDTH": 1980.0,
+    "PHYSICAL_TABLE_HEIGHT": 1065.0,
+    "TABLE_CORNER_RADIUS_MM": 155.0,
+    "WHERE_DEFENSE_ZONE": 3,
+    "DEFENSE_ZONE_WIDTH": 200.0,
+    "DEFENSE_ZONE_HEIGHT": 400.0,
+    "robot_origin_corner": 1,
+    "PUCK_ARUCO_ID": 5,
+    "PUCK_RADIUS_MM": 40.0,
+    "PADDLE_RADIUS_MM": 49.0,
+    "enable_undistortion": false
+}

@@ -113,11 +113,10 @@ The project is a ROS~2 (Humble) colcon workspace with four packages under
   \item \pkg{air_hockey_sim} -- A Gazebo (\code{ros_gz}) simulation of the
         physical table, puck and IRB1200 robot, used as a drop-in
         replacement for the real camera/robot during development.
-  \item \pkg{abb_ros2} -- An external dependency (ABB's ROS~2 support
-        packages, e.g.\ \code{abb_irb1200_support}) that must be cloned
-        into \code{src/} separately; it supplies the robot's URDF/mesh
-        description used by \pkg{air_hockey_sim}. It is not vendored in
-        this repository.
+  \item \pkg{abb_ros2} -- An external dependency
+        (\code{PickNikRobotics/abb_ros2}), included as a git submodule; it
+        supplies the robot's URDF/mesh description used by
+        \pkg{air_hockey_sim}.
 \end{itemize}
 
 Outside the ROS~2 workspace, the repository also contains:
@@ -228,8 +227,7 @@ air_hockey_robot_ros/
       worlds/                # air_hockey_table.sdf
       scripts/               # egm_robot_sim.py, camera_sim_bridge.py, ...
       config/                # sim calibration + Gazebo<->ROS joint bridge config
-    abb_ros2/                # EXTERNAL: clone ABB's ROS 2 packages here
-                              # (e.g. abb_irb1200_support) - not vendored
+    abb_ros2/                # git submodule: PickNikRobotics/abb_ros2
   robot/                     # RAPID modules run on the ABB controller
     main.mod
     EGM.mod
@@ -242,7 +240,7 @@ air_hockey_robot_ros/
 \end{lstlisting}
 
 % ============================================================
-\section{Package: \texorpdfstring{\pkg{air\_hockey\_robot\_msgs}}{air\_hockey\_robot\_msgs}}
+\section{Package: \texorpdfstring{\texttt{air\_hockey\_robot\_msgs}}{air\_hockey\_robot\_msgs}}
 % ============================================================
 
 Pure interface package (\code{ament_cmake} + \code{rosidl}), no code. It
@@ -297,7 +295,7 @@ Published by \code{trajectory_node} and consumed by \code{movement_node}; the
 used by the motion controller.
 
 % ============================================================
-\section{Package: \texorpdfstring{\pkg{pc\_node}}{pc\_node}}
+\section{Package: \texorpdfstring{\texttt{pc\_node}}{pc\_node}}
 % ============================================================
 
 The C++ package that implements the actual gameplay logic. It depends on
@@ -306,7 +304,7 @@ The C++ package that implements the actual gameplay logic. It depends on
 \code{perception_node}, \code{trajectory_node}, \code{movement_node},
 \code{config_tuner} and \code{kalman_monitor}.
 
-\subsection{Runtime configuration (\code{Config} / \code{config.json})}
+\subsection{Runtime configuration (\texttt{Config} / \texttt{config.json})}
 
 All three main nodes share a single \code{Config} struct
 (\code{include/config.hpp}) that is loaded from a git-ignored
@@ -424,14 +422,12 @@ owns the connection to the robot.
 when several sanity checks pass, so the robot does not react to noise or to
 predictions that are no longer relevant:
 \begin{itemize}
-  \item the puck is actually moving toward the defense zone
-        (\code{computeMovingTowardZone}),
-  \item it is not already unreachably close to/behind the zone entrance
-        (\code{computePuckTooCloseToZone}, \code{computePuckBehindZoneEntrance}),
-  \item its speed is above \code{min_speed_for_robot_mm_s_} and the
-        predicted time-to-entry is above \code{min_time_to_entry_s_} (so
-        the robot does not chase a nearly-stationary puck or one that will
-        arrive faster than the robot can physically move),
+  \item the prediction itself is marked \code{valid},
+  \item the puck is not already behind the zone entrance
+        (\code{computePuckBehindZoneEntrance}),
+  \item it is not already too close to the zone for the robot to react
+        (\code{computePuckTooCloseToZone}, margin
+        \code{defense_zone_buffer_mm}),
   \item a small deadband (\code{TARGET_DEADBAND_MM}) avoids re-sending a
         target that has barely moved.
 \end{itemize}
@@ -477,7 +473,7 @@ protobuf messages (schema in \code{egm/egm.proto}, ABB's Externally Guided
 Motion wire format) with whichever endpoint is playing the robot role --
 either the real ABB controller (running \code{robot/EGM.mod}), or
 \code{egm_robot_sim.py} in simulation. Because the server just binds
-\code{INADDR\_ANY}, the exact same \code{movement_node} binary can equally
+\code{INADDR_ANY}, the exact same \code{movement_node} binary can equally
 be driven by a real robot controller or a RobotStudio instance on a
 different machine on the network, with zero code changes.
 
@@ -495,7 +491,7 @@ Two auxiliary, non-pipeline executables:
 \end{itemize}
 
 % ============================================================
-\section{Package: \texorpdfstring{\pkg{air\_hockey\_sim}}{air\_hockey\_sim}}
+\section{Package: \texorpdfstring{\texttt{air\_hockey\_sim}}{air\_hockey\_sim}}
 % ============================================================
 
 A Gazebo (\code{ros_gz}) simulation that stands in for both the camera and
@@ -505,7 +501,7 @@ countertop, cushion band and AprilTag markers (including one on the puck)
 that reproduce \code{table_models/}'s CAD geometry, and a puck with
 measured mass/inertia and near-frictionless surface physics.
 
-\subsection{Launch file: \code{air\_hockey\_table.launch.py}}
+\subsection{Launch file: \texttt{air\_hockey\_table.launch.py}}
 
 The single entry point, with four boolean launch arguments that let each
 piece be toggled independently:
@@ -614,20 +610,21 @@ marker images for these IDs plus ID~5, the puck's own marker.
   \item OpenCV (with the \code{aruco} module), Eigen3, Protobuf,
         \code{nlohmann-json} development headers for \pkg{pc_node}.
   \item \code{ros_gz_sim}, \code{ros_gz_bridge}, \code{python3-opencv},
-        \code{python3-numpy}, and \code{ikpy} (installed manually --
-        it has no \code{rosdep} key) for \pkg{air_hockey_sim}.
-  \item \pkg{abb_ros2} (e.g.\ ABB's \code{abb_irb1200_support} package)
-        cloned into \code{src/} if simulation with the real IRB1200
-        model is needed.
+        \code{python3-numpy}, and \code{ikpy} 3.4.2 (installed manually
+        with \code{pip}; version 5 changed the API used here) for
+        \pkg{air_hockey_sim}.
+  \item The \pkg{abb_ros2} submodule
+        (\code{git submodule update --init}). The simulation needs its
+        \code{abb_irb1200_support} and \code{abb_resources} packages.
 \end{itemize}
 
 \subsection{Build}
 \begin{lstlisting}[language=bash]
-source /opt/ros/humble/setup.bash
-colcon build
+./build_script.sh
 source install/setup.bash
 \end{lstlisting}
-(\code{build_script.sh} performs the equivalent build.)
+The script builds only the packages this project needs, not all of
+\pkg{abb_ros2}.
 
 \subsection{Run the perception/prediction/control pipeline}
 \begin{lstlisting}[language=bash]

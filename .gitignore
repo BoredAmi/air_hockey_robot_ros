@@ -4,7 +4,6 @@ config.json
 /logs/
 /build/
 /install/
-/.claude/
 /src/pc_node/build/
 /tools/
 table_perspective.yml

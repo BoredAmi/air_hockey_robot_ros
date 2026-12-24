@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_DIR="${ROOT_DIR}/logs"
 ROS_DISTRO_NAME="${ROS_DISTRO:-humble}"
-WITH_CONFIG_TUNER="${WITH_CONFIG_TUNER:-1}"
+WITH_CONFIG_TUNER="${WITH_CONFIG_TUNER:-0}"
 
 mkdir -p "${LOG_DIR}"
 
@@ -49,7 +49,7 @@ start_node "perception_node" ros2 run pc_node perception_node
 start_node "trajectory_node" ros2 run pc_node trajectory_node
 start_node "movement_node" ros2 run pc_node movement_node
 
-if [[ "${WITH_CONFIG_TUNER}" == "10" ]]; then
+if [[ "${WITH_CONFIG_TUNER}" == "1" ]]; then
   start_node "config_tuner" ros2 run pc_node config_tuner
 fi
 

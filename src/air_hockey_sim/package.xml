@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Gazebo (ros_gz) simulation of the physical air hockey table: countertop, cushion band, AprilTag markers, and puck with measured CAD mass/inertia and near-frictionless surface physics.</description>
   <maintainer email="azmozgame@gmail.com">ami</maintainer>
-  <license>Apache-2.0</license>
+  <license>Proprietary</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
@@ -16,7 +16,7 @@
   <exec_depend>air_hockey_robot_msgs</exec_depend>
   <exec_depend>python3-opencv</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
-  <!-- ikpy has no rosdep key - install manually via pip (user site-packages) -->
+  <!-- ikpy has no rosdep key - install manually: pip install "ikpy==3.4.2" (5.x breaks the API used here) -->
 
   <export>
     <build_type>ament_cmake</build_type>
